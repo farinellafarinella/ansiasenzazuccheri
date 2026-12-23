@@ -11,21 +11,9 @@ resume.hidden = saved === null;
 function render() {
   const container = document.querySelector('#page-image');
   container.replaceChildren();
-  if (page === 0 || page === pages.length - 1) {
-    const source = `assets/volume-1/${String(page + 1).padStart(2, '0')}-originale.pdf?v=efcd9cbfa3`;
-    const original = document.createElement('object');
-    original.type = 'application/pdf';
-    original.data = source + '#toolbar=0&view=FitH';
-    original.className = 'original-cover-pdf';
-    original.setAttribute('aria-label', page === 0 ? 'Copertina originale' : 'Retro originale');
-    const link = document.createElement('a');
-    link.href = source; link.target = '_blank'; link.rel = 'noopener';
-    link.textContent = 'Apri questa pagina originale ↗';
-    original.append(link.cloneNode(true));
-    container.append(original, link);
-  } else if (pages[page]) {
+  if (pages[page]) {
     const img = document.createElement('img');
-    img.src = pages[page]; img.alt = `Capitolo 1, tavola ${page + 1}`;
+    img.src = page === 0 ? 'assets/copertina-volume-1.png?v=mobile-1' : pages[page]; img.alt = `Capitolo 1, tavola ${page + 1}`;
     container.append(img);
   } else {
     const demo = document.createElement('div'); demo.className = 'placeholder-page';
