@@ -79,3 +79,5 @@ footer p,footer small{color:#c8b7d2}
 .questions{border-top:2px solid #823599}.question-card h3{font-family:'Fredoka',sans-serif;font-weight:500;line-height:1.5;font-size:23px;overflow-wrap:anywhere;white-space:pre-wrap}.question-card .review-author{margin-top:0}.answer-label{color:#ffe735;font-weight:800;font-size:12px}.question-answer{line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;color:#f5eafa}#questions-empty{color:#c8b7d2;font-size:14px}header nav{flex-wrap:wrap;justify-content:center}
 
 .upcoming-chapter{margin-top:24px;cursor:default;border-style:dashed;box-shadow:none;background:#f3e7f7}.upcoming-chapter .chapter-art{font-size:46px;display:grid;place-items:center;transform:none}.upcoming-chapter .chapter-info b{display:inline-block;line-height:1.5}.upcoming-chapter .chapter-info small{line-height:2}.upcoming-chapter .chapter-info{min-width:0}.upcoming-chapter .chapter-info strong{overflow-wrap:anywhere}
+
+.original-cover-pdf{display:block;width:100%;height:85vh;min-height:450px;background:#fff}#page-image>a{display:block;text-align:center;padding:18px;color:#ffe735;font-size:13px}

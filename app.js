@@ -1,17 +1,29 @@
 // Inserisci i percorsi delle tue tavole, in ordine, al posto dei valori null.
 // Esempio: ['assets/capitolo-01/01.jpg', 'assets/capitolo-01/02.jpg']
-const pages = Array.from({ length: 8 }, (_, i) => `assets/capitolo-01/${String(i + 1).padStart(2, '0')}.jpg`);
+const pages = Array.from({ length: 58 }, (_, i) => `assets/volume-1/${String(i + 1).padStart(2, '0')}${i === 0 || i === 57 ? '-hq' : ''}.jpg?v=efcd9cbfa3`);
 const home = document.querySelector('#home');
 const reader = document.querySelector('#reader');
 let page = 0;
 let saved = null;
-try { const value = localStorage.getItem('fumetto-page'); if (value !== null && Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) < pages.length) saved = Number(value); } catch {}
+try { const value = localStorage.getItem('asz-volume-1-page'); if (value !== null && Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) < pages.length) saved = Number(value); } catch {}
 const resume = document.querySelector('#resume');
 resume.hidden = saved === null;
 function render() {
   const container = document.querySelector('#page-image');
   container.replaceChildren();
-  if (pages[page]) {
+  if (page === 0 || page === pages.length - 1) {
+    const source = `assets/volume-1/${String(page + 1).padStart(2, '0')}-originale.pdf?v=efcd9cbfa3`;
+    const original = document.createElement('object');
+    original.type = 'application/pdf';
+    original.data = source + '#toolbar=0&view=FitH';
+    original.className = 'original-cover-pdf';
+    original.setAttribute('aria-label', page === 0 ? 'Copertina originale' : 'Retro originale');
+    const link = document.createElement('a');
+    link.href = source; link.target = '_blank'; link.rel = 'noopener';
+    link.textContent = 'Apri questa pagina originale ↗';
+    original.append(link.cloneNode(true));
+    container.append(original, link);
+  } else if (pages[page]) {
     const img = document.createElement('img');
     img.src = pages[page]; img.alt = `Capitolo 1, tavola ${page + 1}`;
     container.append(img);
@@ -24,7 +36,7 @@ function render() {
   document.querySelector('#prev').disabled = page === 0;
   document.querySelector('#next').disabled = page === pages.length - 1;
   saved = page; resume.hidden = false;
-  try { localStorage.setItem('fumetto-page', String(page)); } catch {}
+  try { localStorage.setItem('asz-volume-1-page', String(page)); } catch {}
 }
 function openReader(start) { page = start; home.hidden = true; reader.hidden = false; render(); window.scrollTo(0, 0); document.querySelector('#close-reader').focus(); }
 document.querySelector('#open-chapter').onclick = () => openReader(0);
